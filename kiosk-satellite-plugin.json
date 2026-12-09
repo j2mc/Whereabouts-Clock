@@ -8,7 +8,7 @@
   "minAppVersion": "2026.11.14",
   "entryClass": "whereabouts.clock.WhereaboutsClockPlugin",
   "description": "A magical family clock screensaver. Each golden hand follows a Home Assistant person and points at where they are: Home, Work, School, Travelling, Lost or Mortal peril.",
-  "author": "Whereabouts Clock contributors",
+  "author": "j2mc",
   "license": "Apache-2.0",
   "capabilities": [
     "screensaver",

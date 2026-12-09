@@ -80,6 +80,14 @@ Capabilities it asks for:
 
 ## Installation
 
+### Community Plugins (Recommended)
+
+Whereabouts Clock is listed in [Community Plugins](https://kiosksatellite.com/plugins/). Use the button below to open it in your Kiosk Satellite and install it.
+
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=j2mc/Whereabouts-Clock)
+
+Or search for `Whereabouts Clock` in **Settings > Plugin Manager > Browse plugins** in Kiosk Satellite.
+
 ### Manual
 
 1. Open **Settings > Plugin Manager** in Kiosk Satellite and turn on **Enable Plugins**.
