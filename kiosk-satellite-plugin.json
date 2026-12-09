@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "whereabouts-clock",
+  "name": "Whereabouts Clock",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.11.14",
+  "entryClass": "whereabouts.clock.WhereaboutsClockPlugin",
+  "description": "A magical family clock screensaver. Each golden hand follows a Home Assistant person and points at where they are: Home, Work, School, Travelling, Lost or Mortal peril.",
+  "author": "Whereabouts Clock contributors",
+  "license": "Apache-2.0",
+  "capabilities": [
+    "screensaver",
+    "screensaver.mode",
+    "host.read",
+    "host.control",
+    "entities"
+  ],
+  "icon": "icon.png",
+  "settings": [
+    {
+      "key": "people",
+      "type": "list",
+      "title": "Hands",
+      "group": "Family",
+      "addTitle": "Add a hand",
+      "maxItems": 9,
+      "description": "One hand per person, up to nine. Pick a person or device tracker from Home Assistant.",
+      "row": {
+        "title": "name",
+        "subtitle": "person"
+      },
+      "default": [],
+      "fields": [
+        {
+          "key": "person",
+          "type": "entity",
+          "title": "Person",
+          "required": true,
+          "description": "A person or device_tracker entity. Its state decides where the hand points."
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "title": "Name on the hand",
+          "description": "Up to 16 characters. Leave empty to use the entity's name."
+        },
+        {
+          "key": "color",
+          "type": "color",
+          "title": "Nameplate color",
+          "description": "The enamel behind the engraved name. Leave the default for an automatic color."
+        }
+      ]
+    },
+    {
+      "key": "locations",
+      "type": "list",
+      "title": "Locations",
+      "group": "Clock face",
+      "addTitle": "Add a location",
+      "maxItems": 12,
+      "description": "The face reads clockwise from the top. Matches are comma-separated Home Assistant zone names or states. Use * for any zone not listed, unknown and unavailable for lost trackers and peril for the Mortal peril switch.",
+      "row": {
+        "title": "label",
+        "subtitle": "matches"
+      },
+      "default": [
+        { "label": "Home", "matches": "home" },
+        { "label": "Work", "matches": "work, office" },
+        { "label": "School", "matches": "school, university, college" },
+        { "label": "Shops", "matches": "shops, store, grocery, supermarket, mall" },
+        { "label": "Friends", "matches": "friends" },
+        { "label": "Hospital", "matches": "hospital, doctor, clinic" },
+        { "label": "Prison", "matches": "prison" },
+        { "label": "Travelling", "matches": "not_home, *" },
+        { "label": "Lost", "matches": "unknown, unavailable" },
+        { "label": "Mortal peril", "matches": "peril" }
+      ],
+      "fields": [
+        {
+          "key": "label",
+          "type": "string",
+          "title": "Label",
+          "required": true,
+          "description": "Shown on the face, up to 24 characters."
+        },
+        {
+          "key": "matches",
+          "type": "string",
+          "title": "Matches",
+          "description": "Zone names or states, separated by commas, such as work, office. Case and underscores do not matter."
+        }
+      ]
+    },
+    {
+      "key": "perilEntity",
+      "type": "entity",
+      "title": "Mortal peril",
+      "default": "",
+      "group": "Clock face",
+      "description": "Optional. While this entity is on or triggered, such as an alarm panel or a smoke sensor, every hand swings to Mortal peril."
+    },
+    {
+      "key": "theme",
+      "type": "select",
+      "title": "Style",
+      "default": "Antique",
+      "options": [
+        "Antique",
+        "Midnight"
+      ],
+      "group": "Appearance",
+      "description": "Antique has a parchment face in a walnut case. Midnight has a starry face, gentler at night."
+    },
+    {
+      "key": "title",
+      "type": "string",
+      "title": "Plaque",
+      "default": "",
+      "group": "Appearance",
+      "description": "Optional words engraved on a plaque under the clock, such as The Burrow."
+    },
+    {
+      "key": "showLegend",
+      "type": "boolean",
+      "title": "Show who is where",
+      "default": false,
+      "group": "Appearance",
+      "description": "List each name and location beside the clock, for reading across the room."
+    },
+    {
+      "key": "backgroundColor",
+      "type": "color",
+      "title": "Background color",
+      "default": "#0E0B08",
+      "group": "Appearance",
+      "description": "The wall behind the clock."
+    }
+  ],
+  "commands": [
+    {
+      "id": "showClock",
+      "title": "Show the clock now"
+    },
+    {
+      "id": "hideClock",
+      "title": "Close the clock"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Family",
+      "readingsTitle": "Where everyone is",
+      "readings": [
+        "text_sensor.whereabouts"
+      ]
+    },
+    {
+      "title": "Clock face"
+    },
+    {
+      "title": "Appearance"
+    }
+  ]
+}
